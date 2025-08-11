@@ -1,0 +1,674 @@
+[
+    {
+        "id": "fd2e4232fbd6245b",
+        "type": "tab",
+        "label": "SLPSXC2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d8ae6e94ecc6e41f",
+        "type": "group",
+        "z": "fd2e4232fbd6245b",
+        "name": "SLPSXC2 Modbus",
+        "style": {
+            "label": true
+        },
+        "nodes": [
+            "5266e794765a916e",
+            "6f1e784188f8778b",
+            "21bbfba3e1e3af53",
+            "d8f7281b9efe291b",
+            "d013c1de25573a8d",
+            "d521733988eb94ac",
+            "4dc3d523c69f4ef7",
+            "c5c43bf114b5e6f8",
+            "a943ed88f8d9775d",
+            "4820fb3588e43b7c",
+            "f7234a5ba57cb2d2",
+            "bb1085e25dab843c",
+            "a7c9d058c01d9774"
+        ],
+        "x": 54,
+        "y": 59,
+        "w": 972,
+        "h": 402
+    },
+    {
+        "id": "ba96b92ccfd3fd40",
+        "type": "modbus-client",
+        "name": "",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.1.12",
+        "tcpPort": "502",
+        "tcpType": "TCP-RTU-BUFFERED",
+        "serialPort": "/dev/ttyUSB",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": "9600",
+        "serialDatabits": "8",
+        "serialStopbits": "1",
+        "serialParity": "none",
+        "serialConnectionDelay": "100",
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": "1",
+        "commandDelay": "1",
+        "clientTimeout": "1000",
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": "2000",
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "4c682dc09d5e7010",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true
+    },
+    {
+        "id": "ebd9f66f546733e7",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "1cdf3168c5d786f5",
+        "type": "ui-page",
+        "name": "SLPSXC2",
+        "ui": "4c682dc09d5e7010",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "ebd9f66f546733e7",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "31a481143b5b7047",
+        "type": "ui-group",
+        "name": "Real Time Data",
+        "page": "1cdf3168c5d786f5",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "e13eb314f7233eca",
+        "type": "ui-group",
+        "name": "Histori Graph",
+        "page": "1cdf3168c5d786f5",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "5266e794765a916e",
+        "type": "modbus-read",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "name": "",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "InputRegister",
+        "adr": "0",
+        "quantity": "12",
+        "rate": "5",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "server": "ba96b92ccfd3fd40",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 170,
+        "y": 100,
+        "wires": [
+            [
+                "6f1e784188f8778b"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "6f1e784188f8778b",
+        "type": "function",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "name": "function 1",
+        "func": "const data = msg.payload; // 12 x 16-bit registers\nconst buf = Buffer.alloc(24);\n\n// Salin semua register ke buffer\nfor (let i = 0; i < data.length; i++) {\n    buf.writeUInt16BE(data[i], i * 2);\n}\n\n// Fungsi untuk baca float dari 2 word dengan word swap saja\nfunction readSwappedFloat(buffer, offset) {\n    const word1 = buffer.readUInt16BE(offset + 2);\n    const word2 = buffer.readUInt16BE(offset + 0);\n    const floatBuf = Buffer.alloc(4);\n    floatBuf.writeUInt16BE(word1, 0);\n    floatBuf.writeUInt16BE(word2, 2);\n    return floatBuf.readFloatBE(0);\n}\n\nconst temperature = readSwappedFloat(buf, 0);    // reg 1–2\nconst humidity = readSwappedFloat(buf, 4);    // reg 3–4\nconst co2 = readSwappedFloat(buf, 8);    // reg 5–6\nconst voc = readSwappedFloat(buf, 12);   // reg 7–8\n\nconst modelNumber = buf.toString('ascii', 16, 24).replace(/\\0/g, '');\n\nmsg.payload = {\n    temperature: Number(temperature.toFixed(2)),\n    humidity: Number(humidity.toFixed(2)),\n    co2,\n    voc,\n    modelNumber\n};\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 100,
+        "wires": [
+            [
+                "d8f7281b9efe291b",
+                "d013c1de25573a8d",
+                "4dc3d523c69f4ef7",
+                "a943ed88f8d9775d"
+            ]
+        ]
+    },
+    {
+        "id": "21bbfba3e1e3af53",
+        "type": "ui-gauge",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "name": "",
+        "group": "31a481143b5b7047",
+        "order": 1,
+        "width": 3,
+        "height": "6",
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "30",
+                "color": "#ffc800"
+            },
+            {
+                "from": "40",
+                "color": "#ea5353"
+            }
+        ],
+        "min": 0,
+        "max": "70",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 790,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "d8f7281b9efe291b",
+        "type": "change",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.temperature",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 600,
+        "y": 100,
+        "wires": [
+            [
+                "21bbfba3e1e3af53",
+                "f7234a5ba57cb2d2"
+            ]
+        ]
+    },
+    {
+        "id": "d013c1de25573a8d",
+        "type": "change",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.humidity",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 600,
+        "y": 160,
+        "wires": [
+            [
+                "d521733988eb94ac",
+                "bb1085e25dab843c"
+            ]
+        ]
+    },
+    {
+        "id": "d521733988eb94ac",
+        "type": "ui-gauge",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "name": "",
+        "group": "31a481143b5b7047",
+        "order": 2,
+        "width": 3,
+        "height": "6",
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ff0000"
+            },
+            {
+                "from": "30",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "60",
+                "color": "#ffc800"
+            },
+            {
+                "from": "70",
+                "color": "#ea5353"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 780,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "4dc3d523c69f4ef7",
+        "type": "change",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.co2",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 600,
+        "y": 220,
+        "wires": [
+            [
+                "c5c43bf114b5e6f8"
+            ]
+        ]
+    },
+    {
+        "id": "c5c43bf114b5e6f8",
+        "type": "ui-gauge",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "name": "",
+        "group": "31a481143b5b7047",
+        "order": 3,
+        "width": 3,
+        "height": "6",
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "CO2",
+        "units": "PPM",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "600",
+                "color": "#ffc800"
+            },
+            {
+                "from": "1000",
+                "color": "#ea5353"
+            }
+        ],
+        "min": 0,
+        "max": "2000",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 770,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "a943ed88f8d9775d",
+        "type": "change",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.voc",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 600,
+        "y": 280,
+        "wires": [
+            [
+                "4820fb3588e43b7c"
+            ]
+        ]
+    },
+    {
+        "id": "4820fb3588e43b7c",
+        "type": "ui-gauge",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "name": "",
+        "group": "31a481143b5b7047",
+        "order": 4,
+        "width": 3,
+        "height": "6",
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "VOC (Volatile Organic Compounds)",
+        "units": "PPB",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "200",
+                "color": "#ffc800"
+            },
+            {
+                "from": "400",
+                "color": "#ea5353"
+            }
+        ],
+        "min": 0,
+        "max": "2000",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 860,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "f7234a5ba57cb2d2",
+        "type": "ui-chart",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "group": "e13eb314f7233eca",
+        "name": "",
+        "label": "Temperature",
+        "order": 1,
+        "chartType": "line",
+        "category": "",
+        "categoryType": "none",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "6",
+        "className": "",
+        "interpolation": "linear",
+        "x": 790,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bb1085e25dab843c",
+        "type": "ui-chart",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "group": "e13eb314f7233eca",
+        "name": "",
+        "label": "Humidity",
+        "order": 2,
+        "chartType": "line",
+        "category": "",
+        "categoryType": "none",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "6",
+        "className": "",
+        "interpolation": "linear",
+        "x": 780,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a7c9d058c01d9774",
+        "type": "inject",
+        "z": "fd2e4232fbd6245b",
+        "g": "d8ae6e94ecc6e41f",
+        "name": "Reset",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "[]",
+        "payloadType": "json",
+        "x": 590,
+        "y": 360,
+        "wires": [
+            [
+                "f7234a5ba57cb2d2",
+                "bb1085e25dab843c"
+            ]
+        ]
+    }
+]
